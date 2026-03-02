@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Node/Vue
+node_modules/
+dist/
+
+# OS/IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Data / checkpoints (按需)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npy
+*.npz
+*.mat
+outputs/

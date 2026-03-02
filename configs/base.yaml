@@ -1,0 +1,39 @@
+seed: 42
+
+data:
+  input_path: "/home/luoxin/PublicWorkspace/lxin/RaGS/xc/RadarCubes/Pow_Frame_700.mat"
+  data_key: "radarCube"
+  preprocess:
+    clip_percentile_low: 0.5
+    clip_percentile_high: 99.5
+    eps: 1.0e-6
+    use_log1p: true
+
+training:
+  mode: "multi-proj"  # multi-proj | cube-direct
+  device: "cuda"
+  num_steps: 600
+  lr: 0.02
+  num_gaussians: 2048
+  gaussian_chunk: 128
+  l1_weight: 1.0
+  sparsity_weight: 1.0e-5
+  scale_reg_weight: 1.0e-4
+  projection_weights:
+    ra: 1.0
+    rd: 0.8
+    da: 0.8
+    cube: 1.0
+  log_every: 50
+  viz_every: 200
+
+codec:
+  means_bits: 16
+  scales_bits: 12
+  amps_bits: 8
+  noise_bits: 8
+  quats_bits: 10
+
+output:
+  root_dir: "/home/luoxin/PublicWorkspace/lxin/RaGS/xc/radarcube_3dgs/outputs"
+  exp_name: "pow_frame_700_mvp"
